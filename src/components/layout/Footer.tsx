@@ -16,7 +16,7 @@ export function Footer() {
                 className="object-contain"
               />
             </div>
-            <span>GLOBUS</span>
+            <span>GLOBUS<span className="text-[#C5A880]">.</span></span>
           </Link>
           <p className="text-white/70 max-w-sm text-xs sm:text-sm md:text-base leading-relaxed font-medium">
             High-tolerance vertical transportation engineering. Built for structural safety, architectural integration, and whisper-quiet operation.
@@ -24,21 +24,21 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col space-y-2.5">
-          <h4 className="text-xs font-mono font-bold tracking-[0.2em] text-white/50 uppercase mb-2">Explore</h4>
-          <Link href="/" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm">Home</Link>
-          <Link href="/about" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm">About Us</Link>
-          <Link href="/services" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm">Services</Link>
-          <Link href="/products" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm">Our Elevators</Link>
-          <Link href="/gallery" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm">Gallery</Link>
-          <Link href="/contact" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm">Consultation</Link>
+          <h4 className="text-xs font-mono font-bold tracking-[0.2em] text-[#C5A880] uppercase mb-2">Explore</h4>
+          <Link href="/" className="text-white/80 hover:text-[#C5A880] transition-colors text-xs sm:text-sm">Home</Link>
+          <Link href="/about" className="text-white/80 hover:text-[#C5A880] transition-colors text-xs sm:text-sm">About Us</Link>
+          <Link href="/services" className="text-white/80 hover:text-[#C5A880] transition-colors text-xs sm:text-sm">Services</Link>
+          <Link href="/products" className="text-white/80 hover:text-[#C5A880] transition-colors text-xs sm:text-sm">Our Elevators</Link>
+          <Link href="/gallery" className="text-white/80 hover:text-[#C5A880] transition-colors text-xs sm:text-sm">Gallery</Link>
+          <Link href="/contact" className="text-white/80 hover:text-[#C5A880] transition-colors text-xs sm:text-sm">Consultation</Link>
         </div>
 
         {/* Direct Contacts */}
         <div className="flex flex-col space-y-2.5">
-          <h4 className="text-xs font-mono font-bold tracking-[0.2em] text-white/50 uppercase mb-2">Direct</h4>
-          <a href="mailto:info@globuselevators.com" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm font-mono">info@globuselevators.com</a>
-          <a href="tel:+919931334433" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm font-mono">+91 99313 34433</a>
-          <a href="tel:+919031761990" className="text-white/80 hover:text-white transition-colors text-xs sm:text-sm font-mono">+91 90317 61990</a>
+          <h4 className="text-xs font-mono font-bold tracking-[0.2em] text-[#C5A880] uppercase mb-2">Direct</h4>
+          <a href="mailto:info@globuselevators.com" className="text-[#DFCAAE] hover:text-[#C5A880] transition-colors text-xs sm:text-sm font-mono">info@globuselevators.com</a>
+          <a href="tel:+919931334433" className="text-[#DFCAAE] hover:text-[#C5A880] transition-colors text-xs sm:text-sm font-mono">+91 99313 34433</a>
+          <a href="tel:+919031761990" className="text-[#DFCAAE] hover:text-[#C5A880] transition-colors text-xs sm:text-sm font-mono">+91 90317 61990</a>
           <div className="pt-2 text-[11px] sm:text-xs text-white/50 font-mono">
             A/151, Sector 69, Noida, UP, India
           </div>
@@ -54,12 +54,12 @@ export function Footer() {
             href="https://wa.me/919931334433?text=Hi%20Globus%20Elevators%2C%20I%20would%20like%20to%20inquire%20about%20your%20elevators" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="hover:text-white transition-colors"
+            className="hover:text-[#C5A880] transition-colors"
           >
             WhatsApp
           </a>
-          <a href="tel:+919931334433" className="hover:text-white transition-colors">Direct Call</a>
-          <Link href="/contact" className="hover:text-white transition-colors">Consultation</Link>
+          <a href="tel:+919931334433" className="hover:text-[#C5A880] transition-colors">Direct Call</a>
+          <Link href="/contact" className="hover:text-[#C5A880] transition-colors">Consultation</Link>
         </div>
       </div>
     </footer>

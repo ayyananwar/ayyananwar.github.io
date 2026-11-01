@@ -12,9 +12,9 @@ export default function AboutPage() {
     <main className="bg-black text-white selection:bg-white selection:text-black min-h-screen">
       
       {/* Hero Section */}
-      <section className="relative pt-28 sm:pt-40 pb-16 sm:pb-24 px-5 sm:px-8 md:px-12 border-b border-white/10">
+      <section className="relative pt-28 sm:pt-40 pb-16 sm:pb-24 px-5 sm:px-8 md:px-12">
         <div className="container mx-auto max-w-7xl">
-          <span className="text-xs font-mono uppercase tracking-widest text-white/50 mb-3 block">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] mb-3 block">
             About Globus Elevators
           </span>
           <h1 className="text-3xl sm:text-6xl md:text-8xl font-black tracking-tight mb-4 sm:mb-6">
@@ -28,77 +28,77 @@ export default function AboutPage() {
       </section>
 
       {/* Narrative Section 01: Our Story */}
-      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 border-t border-black/10 bg-white text-black">
+      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-7">
-              <span className="text-xs font-mono uppercase tracking-widest text-black font-bold mb-2 block">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] mb-2 block">
                 Our Heritage
               </span>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 text-black">
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-4 text-white">
                 Our Story
               </h2>
-              <p className="text-sm sm:text-base text-neutral-900 font-bold leading-relaxed mb-4">
+              <p className="text-sm sm:text-base text-white/90 font-bold leading-relaxed mb-4">
                 Globus Elevators was founded to provide transparent, architecturally integrated vertical transportation with zero engineering compromises.
               </p>
-              <p className="text-sm sm:text-base text-neutral-900 font-medium leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-white/70 font-medium leading-relaxed mb-6">
                 From compact private villas in Delhi NCR requiring pitless installation to complex multi-landing commercial projects, every system is fabricated and assembled to meet stringent Indian and international safety norms.
               </p>
               
-              <div className="grid grid-cols-2 gap-4 border-t border-black/15 pt-5">
-                <div>
-                  <span className="text-2xl sm:text-3xl font-black block text-black font-mono">100%</span>
-                  <span className="text-xs text-neutral-800 font-bold uppercase">Safety Compliance</span>
+              <div className="grid grid-cols-2 gap-3.5 pt-2">
+                <div className="bg-neutral-950 p-4 border border-white/5 hover:border-[#C5A880]/30 transition-colors">
+                  <span className="text-2xl sm:text-3xl font-black block text-[#C5A880] font-mono">100%</span>
+                  <span className="text-xs text-white/60 font-semibold uppercase mt-1 block">Safety Compliance</span>
                 </div>
-                <div>
-                  <span className="text-2xl sm:text-3xl font-black block text-black font-mono">24/7</span>
-                  <span className="text-xs text-neutral-800 font-bold uppercase">Dedicated Service Desk</span>
+                <div className="bg-neutral-950 p-4 border border-white/5 hover:border-[#C5A880]/30 transition-colors">
+                  <span className="text-2xl sm:text-3xl font-black block text-[#C5A880] font-mono">24/7</span>
+                  <span className="text-xs text-white/60 font-semibold uppercase mt-1 block">Dedicated Service Desk</span>
                 </div>
               </div>
             </div>
             
-            <div className="lg:col-span-5 relative h-[320px] sm:h-[420px] w-full overflow-hidden bg-neutral-900 group">
+            <div className="lg:col-span-5 relative h-[320px] sm:h-[420px] w-full overflow-hidden bg-neutral-950 border border-white/10 group">
               <Image 
                 src="/imgs/glass_wood_elevator.png" 
                 alt="Globus Elevators Engineering Heritage Installation" 
                 fill 
                 className="object-cover group-hover:scale-105 transition-transform duration-700" 
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
                 <p className="text-sm font-bold">Noida Manufacturing &amp; Assembly</p>
-                <span className="text-xs text-white/70 font-mono">Pan-India Installation</span>
+                <span className="text-xs text-white/60 font-mono">Pan-India Installation</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Narrative Section 02: Mission & Vision */}
-      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 border-t border-white/10 bg-black text-white">
+      {/* Narrative Section 02: Purpose & Direction */}
+      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             
-            <div className="border-t border-white/20 pt-5">
-              <span className="text-xs font-mono uppercase tracking-widest text-white/40 block mb-2">
+            <div className="bg-neutral-950 p-6 sm:p-8 border border-white/5 hover:border-[#C5A880]/30 transition-all shadow-xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-2">
                 Mission
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-white">
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-3 text-white">
                 Our Purpose
               </h3>
-              <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                To deliver safe, reliable, and architecturally seamless vertical transportation solutions tailored precisely to individual structural blueprints.
+              <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-medium">
+                To deliver safe, reliable, and architecturally integrated vertical transportation solutions tailored precisely to individual structural blueprints.
               </p>
             </div>
 
-            <div className="border-t border-white/20 pt-5">
-              <span className="text-xs font-mono uppercase tracking-widest text-white/40 block mb-2">
-                Vision
+            <div className="bg-neutral-950 p-6 sm:p-8 border border-white/5 hover:border-[#C5A880]/30 transition-all shadow-xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-2">
+                Standard
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-white">
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-3 text-white">
                 Our Direction
               </h3>
-              <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-medium">
                 To be the most dependable elevator engineering partner in India through transparent execution, premium fabrication, and rapid-response maintenance.
               </p>
             </div>
@@ -108,44 +108,45 @@ export default function AboutPage() {
       </section>
 
       {/* Narrative Section 03: Engineering Standards & Tolerances */}
-      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 border-t border-black/10 bg-white text-black">
+      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
         <div className="container mx-auto max-w-7xl">
-          <span className="text-xs font-mono uppercase tracking-widest text-black font-bold block mb-2">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-2">
             Quality Benchmarks
           </span>
-          <h3 className="text-2xl sm:text-4xl font-black tracking-tight mb-3 text-black">
+          <h2 className="text-2xl sm:text-4xl font-black tracking-tight mb-3 text-white">
             Calibrated For Lifetime Durability
-          </h3>
-          <p className="text-sm sm:text-base font-medium text-neutral-900 max-w-xl leading-relaxed mb-8">
-            We collaborate with architects, structural engineers, and property developers from Day One to guarantee zero shaft deviation and effortless safety certification.
+          </h2>
+          <p className="text-sm sm:text-base font-medium text-white/70 max-w-xl leading-relaxed mb-8">
+            We collaborate with architects, structural engineers, and property developers from Day One to guarantee zero shaft deviation and full safety certification.
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-5 border-t border-black/15">
-            <div>
-              <span className="text-2xl sm:text-3xl font-black block text-black font-mono">0.0 mm</span>
-              <span className="text-xs text-neutral-800 font-bold uppercase mt-1 block">Shaft Tolerance</span>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-neutral-950 p-5 border border-white/5 hover:border-[#C5A880]/30 transition-colors text-center sm:text-left">
+              <span className="text-2xl sm:text-3xl font-black block text-[#C5A880] font-mono">0.0 mm</span>
+              <span className="text-xs text-white/50 font-bold uppercase mt-1 block">Shaft Tolerance</span>
             </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-black block text-black font-mono">100%</span>
-              <span className="text-xs text-neutral-800 font-bold uppercase mt-1 block">Electrical Interlock</span>
+            <div className="bg-neutral-950 p-5 border border-white/5 hover:border-[#C5A880]/30 transition-colors text-center sm:text-left">
+              <span className="text-2xl sm:text-3xl font-black block text-[#C5A880] font-mono">100%</span>
+              <span className="text-xs text-white/50 font-bold uppercase mt-1 block">Electrical Interlock</span>
             </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-black block text-black font-mono">215V</span>
-              <span className="text-xs text-neutral-800 font-bold uppercase mt-1 block">Household Grid</span>
+            <div className="bg-neutral-950 p-5 border border-white/5 hover:border-[#C5A880]/30 transition-colors text-center sm:text-left">
+              <span className="text-2xl sm:text-3xl font-black block text-[#C5A880] font-mono">215V</span>
+              <span className="text-xs text-white/50 font-bold uppercase mt-1 block">Household Grid</span>
             </div>
-            <div>
-              <span className="text-2xl sm:text-3xl font-black block text-black font-mono">360°</span>
-              <span className="text-xs text-neutral-800 font-bold uppercase mt-1 block">Panoramic Glass</span>
+            <div className="bg-neutral-950 p-5 border border-white/5 hover:border-[#C5A880]/30 transition-colors text-center sm:text-left">
+              <span className="text-2xl sm:text-3xl font-black block text-[#C5A880] font-mono">360°</span>
+              <span className="text-xs text-white/50 font-bold uppercase mt-1 block">Panoramic Glass</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="border-t border-white/10 bg-black py-16 sm:py-20 px-5 sm:px-8 md:px-12 text-center text-white">
-        <div className="max-w-xl mx-auto">
-          <h3 className="text-2xl sm:text-4xl font-black tracking-tight mb-2">Start Your Project With Globus</h3>
-          <p className="text-xs sm:text-sm text-white/70 mb-6 font-medium">Talk to our engineering team in Noida for blueprint review and technical proposals.</p>
-          <Link href="/contact" className="inline-block px-8 py-3.5 bg-white text-black text-xs font-bold tracking-widest uppercase hover:bg-neutral-200 transition-colors">
+      <section className="bg-black py-16 sm:py-24 px-5 sm:px-8 md:px-12 text-white">
+        <div className="max-w-3xl mx-auto bg-neutral-950 p-8 sm:p-12 border border-white/5 shadow-2xl text-center">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-2">Direct Collaboration</span>
+          <h3 className="text-2xl sm:text-4xl font-black tracking-tight mb-3">Start Your Project With Globus</h3>
+          <p className="text-xs sm:text-sm text-white/70 mb-6 max-w-xl mx-auto font-medium">Talk to our engineering team in Noida for blueprint review and technical proposals.</p>
+          <Link href="/contact" className="inline-block px-8 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors">
             Contact Engineers &rarr;
           </Link>
         </div>

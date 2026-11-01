@@ -37,28 +37,28 @@ export function Navbar() {
               priority
             />
           </div>
-          <span>GLOBUS</span>
+          <span>GLOBUS<span className="text-[#C5A880]">.</span></span>
         </Link>
 
         <div className="hidden md:flex items-center space-x-8 text-xs font-bold tracking-[0.15em] uppercase text-white/80">
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#C5A880] transition-colors">
             Home
           </Link>
-          <Link href="/about" className="hover:text-white transition-colors">
+          <Link href="/about" className="hover:text-[#C5A880] transition-colors">
             About Us
           </Link>
-          <Link href="/services" className="hover:text-white transition-colors">
+          <Link href="/services" className="hover:text-[#C5A880] transition-colors">
             Services
           </Link>
-          <Link href="/products" className="hover:text-white transition-colors">
+          <Link href="/products" className="hover:text-[#C5A880] transition-colors">
             Our Elevators
           </Link>
-          <Link href="/gallery" className="hover:text-white transition-colors">
+          <Link href="/gallery" className="hover:text-[#C5A880] transition-colors">
             Gallery
           </Link>
           <Link 
             href="/contact" 
-            className="px-4 py-2 border border-white/30 text-white hover:bg-white hover:text-black transition-colors"
+            className="px-4 py-2 border border-[#C5A880]/50 text-[#DFCAAE] hover:bg-[#C5A880] hover:text-black transition-colors"
           >
             Consultation
           </Link>
@@ -86,42 +86,42 @@ export function Navbar() {
             <Link 
               href="/" 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-medium tracking-wide text-white hover:text-white/70 transition-colors"
+              className="text-2xl font-medium tracking-wide text-white hover:text-[#C5A880] transition-colors"
             >
               Home
             </Link>
             <Link 
               href="/about" 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-medium tracking-wide text-white hover:text-white/70 transition-colors"
+              className="text-2xl font-medium tracking-wide text-white hover:text-[#C5A880] transition-colors"
             >
               About Us
             </Link>
             <Link 
               href="/services" 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-medium tracking-wide text-white hover:text-white/70 transition-colors"
+              className="text-2xl font-medium tracking-wide text-white hover:text-[#C5A880] transition-colors"
             >
               Services
             </Link>
             <Link 
               href="/products" 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-medium tracking-wide text-white hover:text-white/70 transition-colors"
+              className="text-2xl font-medium tracking-wide text-white hover:text-[#C5A880] transition-colors"
             >
               Our Elevators
             </Link>
             <Link 
               href="/gallery" 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-medium tracking-wide text-white hover:text-white/70 transition-colors"
+              className="text-2xl font-medium tracking-wide text-white hover:text-[#C5A880] transition-colors"
             >
               Gallery
             </Link>
             <Link 
               href="/contact" 
               onClick={() => setMobileMenuOpen(false)}
-              className="text-2xl font-medium tracking-wide text-white hover:text-white/70 transition-colors"
+              className="text-2xl font-medium tracking-wide text-[#DFCAAE] hover:text-[#C5A880] transition-colors"
             >
               Consultation
             </Link>

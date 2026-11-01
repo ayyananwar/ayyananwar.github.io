@@ -64,8 +64,8 @@ export default function ServicesPage() {
       
       {/* Header */}
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl mb-14 sm:mb-20">
-        <header className="border-b border-white/10 pb-8 sm:pb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-white/50 block mb-3">
+        <header className="pb-8 sm:pb-12">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-3">
             Lifecycle Engineering
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
@@ -78,44 +78,44 @@ export default function ServicesPage() {
       </section>
 
       {/* Phase 01: Pre-Construction & Deployment */}
-      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 border-t border-black/10 bg-white text-black">
+      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
         <div className="container mx-auto max-w-7xl">
-          <div className="border-b border-black/15 pb-6 sm:pb-8 mb-10 sm:mb-14">
-            <span className="text-xs font-mono tracking-widest text-black font-bold uppercase block mb-1">
+          <div className="pb-6 sm:pb-8 mb-10 sm:mb-14">
+            <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase block mb-1">
               Phase 01
             </span>
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-black">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
               Site Survey &amp; Precision Build
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {lifecycleServices.slice(0, 2).map((service) => (
-              <div key={service.id} className="flex flex-col justify-between">
+              <div key={service.id} className="bg-neutral-950 p-6 sm:p-8 md:p-10 border border-white/5 hover:border-[#C5A880]/30 transition-all shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-2xl sm:text-3xl font-black font-mono text-neutral-400">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-2xl sm:text-3xl font-black font-mono text-[#C5A880]/40">
                       {service.id}
                     </span>
-                    <span className="text-xs font-mono uppercase tracking-wider text-black font-bold">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#DFCAAE] bg-[#C5A880]/10 px-2.5 py-1 border border-[#C5A880]/20">
                       {service.category}
                     </span>
                   </div>
                   
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-black">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2.5 text-white">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-neutral-900 font-medium leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-6 font-medium">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="border-t border-black/15 pt-4">
-                  <span className="text-xs font-mono uppercase text-black font-bold block mb-2">Scope &amp; Deliverables</span>
+                <div className="bg-black/60 p-4 sm:p-5 border border-white/5">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] font-bold block mb-2.5 tracking-wider">Scope &amp; Deliverables</span>
                   <ul className="space-y-1.5">
                     {service.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start text-xs sm:text-sm text-neutral-900 font-medium">
-                        <span className="text-black mr-2 font-mono">&bull;</span>
+                      <li key={idx} className="flex items-start text-xs sm:text-sm text-white/80">
+                        <span className="text-[#C5A880] mr-2 font-mono">&bull;</span>
                         {feat}
                       </li>
                     ))}
@@ -128,7 +128,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Visual Interlude: Technician Platform Safety Deployment */}
-      <section className="relative h-[260px] sm:h-[360px] w-full overflow-hidden bg-neutral-900 border-t border-b border-white/10">
+      <section className="relative h-[260px] sm:h-[360px] w-full overflow-hidden bg-neutral-900">
         <Image 
           src="/imgs/worker_platform.png" 
           alt="Globus Elevator Certified Installation Platform" 
@@ -138,7 +138,7 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-black/50 pointer-events-none" />
         <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
           <div className="max-w-xl text-white">
-            <span className="text-xs font-mono uppercase text-white/70 block mb-2">
+            <span className="text-xs font-mono uppercase text-[#DFCAAE] block mb-2">
               Certified Safety Riggers
             </span>
             <p className="text-lg sm:text-2xl font-bold tracking-tight">
@@ -149,10 +149,10 @@ export default function ServicesPage() {
       </section>
 
       {/* Phase 02: Longevity, AMC & Modernization */}
-      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 border-t border-white/10 bg-black text-white">
+      <section className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
         <div className="container mx-auto max-w-7xl">
-          <div className="border-b border-white/10 pb-6 sm:pb-8 mb-10 sm:mb-14">
-            <span className="text-xs font-mono tracking-widest text-white/50 uppercase block mb-1">
+          <div className="pb-6 sm:pb-8 mb-10 sm:mb-14">
+            <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase block mb-1">
               Phase 02
             </span>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
@@ -160,33 +160,33 @@ export default function ServicesPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {lifecycleServices.slice(2, 4).map((service) => (
-              <div key={service.id} className="flex flex-col justify-between">
+              <div key={service.id} className="bg-neutral-950 p-6 sm:p-8 md:p-10 border border-white/5 hover:border-[#C5A880]/30 transition-all shadow-xl flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-2xl sm:text-3xl font-black font-mono text-white/30">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-2xl sm:text-3xl font-black font-mono text-[#C5A880]/40">
                       {service.id}
                     </span>
-                    <span className="text-xs font-mono uppercase tracking-wider text-white/50">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#DFCAAE] bg-[#C5A880]/10 px-2.5 py-1 border border-[#C5A880]/20">
                       {service.category}
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2.5 text-white">
                     {service.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-6 font-medium">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="border-t border-white/15 pt-4">
-                  <span className="text-xs font-mono uppercase text-white/50 block mb-2">Deliverables</span>
+                <div className="bg-black/60 p-4 sm:p-5 border border-white/5">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] font-bold block mb-2.5 tracking-wider">Deliverables</span>
                   <ul className="space-y-1.5">
                     {service.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start text-xs sm:text-sm text-white/70">
-                        <span className="text-white/40 mr-2 font-mono">&bull;</span>
+                      <li key={idx} className="flex items-start text-xs sm:text-sm text-white/80">
+                        <span className="text-[#C5A880] mr-2 font-mono">&bull;</span>
                         {feat}
                       </li>
                     ))}
@@ -198,24 +198,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Direct Contact CTA */}
-      <section className="border-t border-white/10 bg-black">
-        <Link 
-          href="/contact" 
-          className="group block px-5 sm:px-8 md:px-12 py-16 sm:py-20 hover:bg-white hover:text-black transition-colors duration-500"
-        >
-          <div className="container mx-auto max-w-7xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <span className="text-xs font-mono uppercase block mb-1 opacity-50">Direct Consultation</span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-                Schedule a Site Survey or AMC Review
-              </h2>
+      {/* Direct Contact CTA Card */}
+      <section className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 bg-black">
+        <div className="container mx-auto max-w-7xl">
+          <Link 
+            href="/contact" 
+            className="group block p-8 sm:p-12 md:p-16 bg-neutral-950 border border-white/5 hover:border-white/30 transition-all shadow-2xl"
+          >
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <span className="text-xs font-mono uppercase block mb-1 text-[#C5A880]">Direct Consultation</span>
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white group-hover:text-white">
+                  Schedule a Site Survey or AMC Review
+                </h2>
+              </div>
+              <span className="px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors shrink-0">
+                Contact Engineering &rarr;
+              </span>
             </div>
-            <span className="text-xs font-bold tracking-widest uppercase flex items-center">
-              Contact Engineering &rarr;
-            </span>
-          </div>
-        </Link>
+          </Link>
+        </div>
       </section>
 
     </main>

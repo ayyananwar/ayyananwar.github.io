@@ -4,6 +4,7 @@ import "./globals.css";
 import { Preloader } from "@/components/layout/Preloader";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { Footer } from "@/components/layout/Footer";
 
 const inter = Inter({
@@ -30,10 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-black text-white selection:bg-[#C5A880] selection:text-black">
         <Preloader />
         <Navbar />
         <WhatsAppButton />
+        <ScrollToTopButton />
         
         {/* Main Content */}
         <div className="flex-grow">

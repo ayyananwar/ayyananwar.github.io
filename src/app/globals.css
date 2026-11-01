@@ -4,9 +4,13 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Strict Editorial Brutalism Palette */
+  /* Luxury Architectural Palette */
   --color-black: #000000;
   --color-white: #ffffff;
+  --color-gold: #C5A880;
+  --color-gold-light: #DFCAAE;
+  --color-gold-dark: #9A7B56;
+  --color-gold-muted: rgba(197, 168, 128, 0.15);
   
   --color-background: #000000;
   --color-foreground: #ffffff;
@@ -16,6 +20,8 @@
   :root {
     --background: #000000;
     --foreground: #ffffff;
+    --gold: #C5A880;
+    --gold-light: #DFCAAE;
   }
 
   body {
@@ -23,7 +29,7 @@
     color: var(--foreground);
     font-family: var(--font-inter), sans-serif;
     letter-spacing: -0.015em; 
-    @apply antialiased font-sans;
+    @apply antialiased font-sans selection:bg-[#C5A880] selection:text-black;
   }
 
   h1, h2, h3, h4, h5, h6 {

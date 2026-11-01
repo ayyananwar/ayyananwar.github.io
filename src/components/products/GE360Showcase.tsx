@@ -67,7 +67,7 @@ export function GE360Showcase() {
   ];
 
   return (
-    <section id="ge-360" className="relative z-20 bg-black text-white py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 lg:px-24 border-t border-white/10">
+    <section id="ge-360" className="relative z-20 bg-black text-white py-20 sm:py-28 md:py-36 px-5 sm:px-8 md:px-12 lg:px-24">
       <BrochureDownloadModal 
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -77,15 +77,15 @@ export function GE360Showcase() {
 
       <div className="max-w-7xl mx-auto">
         {/* Header Block */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between border-b border-white/10 pb-8 sm:pb-12 mb-12 sm:mb-16 gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between pb-8 sm:pb-12 mb-12 sm:mb-16 gap-6">
           <div>
-            <span className="text-xs font-mono tracking-widest text-white/50 uppercase block mb-3">
+            <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase block mb-3">
               Residential Flagship
             </span>
             <h2 className="text-4xl sm:text-7xl lg:text-9xl font-black tracking-tighter leading-none">
               GE 360
             </h2>
-            <p className="text-sm sm:text-base text-white/60 tracking-wider uppercase font-semibold mt-3 font-mono">
+            <p className="text-sm sm:text-base text-[#DFCAAE] tracking-wider uppercase font-semibold mt-3 font-mono">
               Hydroelectric Panoramic Home Lift
             </p>
           </div>
@@ -95,7 +95,7 @@ export function GE360Showcase() {
             </p>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="w-full sm:w-auto px-6 py-3.5 bg-white text-black text-xs font-bold tracking-widest uppercase hover:bg-neutral-200 transition-colors"
+              className="w-full sm:w-auto px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors"
             >
               Download Brochure (PDF)
             </button>
@@ -104,34 +104,34 @@ export function GE360Showcase() {
 
         {/* Feature Visual Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16 sm:mb-20">
-          <div className="lg:col-span-5 space-y-8">
-            <div>
-              <span className="text-xs font-mono text-white/40 block mb-1">Architecture</span>
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-neutral-950 p-6 border border-white/5">
+              <span className="text-xs font-mono text-[#C5A880] block mb-1">Architecture</span>
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-white">Panoramic Glass Enclosure</h3>
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-medium">
                 Allows natural sunlight to travel through multiple stories, turning the elevator into an architectural centerpiece.
               </p>
             </div>
 
-            <div>
-              <span className="text-xs font-mono text-white/40 block mb-1">Engineering</span>
+            <div className="bg-neutral-950 p-6 border border-white/5">
+              <span className="text-xs font-mono text-[#C5A880] block mb-1">Engineering</span>
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 text-white">Zero-Pit Installation</h3>
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-medium">
                 Installs directly into existing stairwells or open floor voids without deep foundation excavation or rooftop machine rooms.
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
-              <div>
-                <span className="text-2xl sm:text-3xl font-black text-white block">360°</span>
+            <div className="grid grid-cols-3 gap-3">
+              <div className="bg-neutral-950 p-3.5 border border-white/5 text-center">
+                <span className="text-2xl sm:text-3xl font-black text-[#C5A880] block">360°</span>
                 <span className="text-[10px] font-mono uppercase text-white/50 mt-1 block">Sightlines</span>
               </div>
-              <div>
-                <span className="text-2xl sm:text-3xl font-black text-white block">0 mm</span>
+              <div className="bg-neutral-950 p-3.5 border border-white/5 text-center">
+                <span className="text-2xl sm:text-3xl font-black text-[#C5A880] block">0 mm</span>
                 <span className="text-[10px] font-mono uppercase text-white/50 mt-1 block">Pit Needed</span>
               </div>
-              <div>
-                <span className="text-2xl sm:text-3xl font-black text-white block">215V</span>
+              <div className="bg-neutral-950 p-3.5 border border-white/5 text-center">
+                <span className="text-2xl sm:text-3xl font-black text-[#C5A880] block">215V</span>
                 <span className="text-[10px] font-mono uppercase text-white/50 mt-1 block">Home Power</span>
               </div>
             </div>
@@ -139,7 +139,7 @@ export function GE360Showcase() {
 
           <div className="lg:col-span-7 flex flex-col">
             {/* Main Interactive Stage */}
-            <div className="relative h-[340px] sm:h-[440px] md:h-[500px] w-full overflow-hidden bg-black group border border-white/15">
+            <div className="relative h-[340px] sm:h-[440px] md:h-[500px] w-full overflow-hidden bg-black group border border-white/10">
               <Image 
                 key={activeAngle.src}
                 src={activeAngle.src} 
@@ -150,12 +150,12 @@ export function GE360Showcase() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between border-t border-white/20 pt-3 text-white">
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between border-t border-white/10 pt-3 text-white">
                 <div>
                   <p className="text-sm sm:text-base font-bold">{activeAngle.title}</p>
                   <span className="text-[10px] font-mono text-white/60">{activeAngle.subtitle}</span>
                 </div>
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 border border-white/30 text-white/70 hidden sm:inline-block">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 border border-white/20 text-white/70 hidden sm:inline-block">
                   Photo {activeAngleIndex + 1} / {GE360_ANGLES.length}
                 </span>
               </div>
@@ -169,10 +169,10 @@ export function GE360Showcase() {
                   <button
                     key={angle.src}
                     onClick={() => setActiveAngleIndex(idx)}
-                    className={`relative h-14 sm:h-18 md:h-20 w-full overflow-hidden border transition-all ${
+                    className={`relative h-14 sm:h-18 md:h-20 w-full overflow-hidden transition-all ${
                       isActive 
-                        ? "border-white ring-1 ring-white" 
-                        : "border-white/20 opacity-60 hover:opacity-100"
+                        ? "border-2 border-[#C5A880] opacity-100" 
+                        : "border border-white/10 opacity-50 hover:opacity-100"
                     }`}
                     aria-label={`View ${angle.title}`}
                   >
@@ -190,9 +190,9 @@ export function GE360Showcase() {
         </div>
 
         {/* 4 Safety Systems */}
-        <div className="border-t border-white/10 pt-12 sm:pt-16">
-          <div className="mb-8 sm:mb-12">
-            <span className="text-xs font-mono text-white/40 uppercase block mb-1">
+        <div className="pt-6">
+          <div className="mb-6 sm:mb-8">
+            <span className="text-xs font-mono text-[#C5A880] uppercase block mb-1">
               Safety Redundancy
             </span>
             <h3 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
@@ -200,19 +200,21 @@ export function GE360Showcase() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {safetyFeatures.map((feat) => (
-              <div key={feat.num} className="border-t border-white/20 pt-4">
-                <span className="text-xs font-mono font-bold text-white/40 block mb-2">{feat.num}</span>
-                <h4 className="text-base font-bold text-white mb-2">{feat.title}</h4>
+              <div key={feat.num} className="bg-neutral-950 p-5 sm:p-6 border border-white/5 hover:border-[#C5A880]/30 transition-all flex flex-col justify-between">
+                <div>
+                  <span className="text-xs font-mono font-bold text-[#C5A880] block mb-2">{feat.num}</span>
+                  <h4 className="text-base font-bold text-white mb-2">{feat.title}</h4>
+                </div>
                 <p className="text-xs sm:text-sm text-white/70 leading-relaxed">{feat.description}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Spec Download Banner */}
-        <div className="mt-14 sm:mt-18 border-t border-white/10 pt-8 sm:pt-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Spec Download Banner Card */}
+        <div className="mt-12 sm:mt-16 bg-neutral-950 p-6 sm:p-8 border border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h4 className="text-lg sm:text-xl font-bold text-white">
               GE 360 Technical Brochure
@@ -223,7 +225,7 @@ export function GE360Showcase() {
           </div>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto px-6 py-3.5 bg-white text-black text-xs font-bold tracking-widest uppercase hover:bg-neutral-200 transition-colors shrink-0 text-center"
+            className="w-full sm:w-auto px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors shrink-0 text-center"
           >
             Download Brochure (PDF)
           </button>

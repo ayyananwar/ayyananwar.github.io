@@ -237,8 +237,8 @@ export default function GalleryPage() {
       
       {/* Page Header */}
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl mb-10 sm:mb-14">
-        <header className="border-b border-white/10 pb-8 sm:pb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-white/50 block mb-3">
+        <header className="pb-8 sm:pb-12">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-3">
             Realized Installations
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
@@ -250,7 +250,7 @@ export default function GalleryPage() {
         </header>
 
         {/* Category Filter Tabs (Mobile swipeable / touch friendly) */}
-        <div className="flex items-center gap-2 overflow-x-auto pt-6 pb-2 no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pt-4 pb-2 no-scrollbar">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             const count = cat.id === "all" 
@@ -263,8 +263,8 @@ export default function GalleryPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`whitespace-nowrap px-4 py-2.5 text-xs font-mono tracking-wider uppercase transition-colors border ${
                   isActive
-                    ? "bg-white text-black border-white font-bold"
-                    : "bg-transparent text-white/70 border-white/20 hover:border-white/60 hover:text-white"
+                    ? "bg-[#C5A880] text-black border-[#C5A880] font-bold"
+                    : "bg-neutral-950 text-white/70 border-white/10 hover:border-[#C5A880]/40 hover:text-white"
                 }`}
               >
                 {cat.label} ({count})
@@ -276,11 +276,11 @@ export default function GalleryPage() {
 
       {/* Gallery Cards Grid (Mobile-First Layout) */}
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredItems.map((item, index) => (
             <article 
               key={item.id}
-              className="group flex flex-col justify-between border border-white/15 bg-neutral-950 p-4 sm:p-5"
+              className="group flex flex-col justify-between border border-white/5 bg-neutral-950 p-5 sm:p-6 shadow-xl hover:border-white/20 transition-all"
             >
               <div>
                 {/* Image Container with Tap-To-Enlarge */}
@@ -308,7 +308,7 @@ export default function GalleryPage() {
                 </div>
 
                 {/* Metadata */}
-                <span className="text-[11px] font-mono uppercase tracking-widest text-white/50 block mb-1">
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#C5A880] block mb-1">
                   {item.categoryLabel}
                 </span>
 
@@ -325,15 +325,15 @@ export default function GalleryPage() {
                 </p>
               </div>
 
-              {/* Technical Specifications Chips */}
-              <div className="border-t border-white/15 pt-4">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 block mb-2">
+              {/* Technical Specifications Mini-Card */}
+              <div className="bg-black/60 p-3.5 border border-white/5">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A880] block mb-2">
                   Key Specifications
                 </span>
                 <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono text-white/70">
                   {item.specs.map((spec, idx) => (
                     <div key={idx} className="flex items-start">
-                      <span className="text-white/40 mr-1.5">&bull;</span>
+                      <span className="text-[#C5A880] mr-1.5">&bull;</span>
                       <span>{spec}</span>
                     </div>
                   ))}
@@ -409,7 +409,7 @@ export default function GalleryPage() {
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl mt-16 sm:mt-24">
         <div className="border border-white/15 bg-neutral-950 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-white/50 block mb-1">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-1">
               Custom Architectural Integration
             </span>
             <h3 className="text-xl sm:text-3xl font-black tracking-tight text-white mb-2">
@@ -423,7 +423,7 @@ export default function GalleryPage() {
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
             <Link 
               href="/contact" 
-              className="px-6 py-3.5 bg-white text-black text-xs font-bold tracking-wider uppercase hover:bg-neutral-200 transition-colors text-center"
+              className="px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-wider uppercase hover:bg-[#DFCAAE] transition-colors text-center"
             >
               Request Site Survey
             </Link>

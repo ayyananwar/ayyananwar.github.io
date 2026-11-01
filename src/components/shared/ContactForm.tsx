@@ -101,12 +101,12 @@ export function ContactForm({
   };
 
   const isLight = theme === "light";
-  const inputBorder = isLight ? "border-black/30 focus:border-black" : "border-white/30 focus:border-white";
+  const inputBorder = isLight ? "border-black/30 focus:border-black" : "border-white/20 focus:border-[#C5A880]";
   const inputTextColor = isLight ? "text-black placeholder:text-neutral-400" : "text-white placeholder:text-white/40";
   const labelColor = isLight ? "text-neutral-700" : "text-white/70";
   const buttonStyle = isLight 
     ? "bg-black text-white hover:bg-neutral-800" 
-    : "bg-white text-black hover:bg-neutral-200";
+    : "bg-[#C5A880] text-black hover:bg-[#DFCAAE] font-bold";
 
   return (
     <form 
@@ -227,10 +227,10 @@ export function ContactForm({
                     isSelected
                       ? isLight
                         ? "bg-black text-white border-black font-semibold"
-                        : "bg-white text-black border-white font-semibold"
+                        : "bg-[#C5A880] text-black border-[#C5A880] font-semibold"
                       : isLight
                         ? "bg-transparent text-neutral-700 border-black/20 hover:border-black"
-                        : "bg-transparent text-white/70 border-white/20 hover:border-white"
+                        : "bg-transparent text-white/70 border-white/10 hover:border-[#C5A880]/50 hover:text-white"
                   }`}
                 >
                   {cat}
@@ -259,10 +259,10 @@ export function ContactForm({
                     isSelected
                       ? isLight
                         ? "bg-black text-white border-black font-semibold"
-                        : "bg-white text-black border-white font-semibold"
+                        : "bg-[#C5A880] text-black border-[#C5A880] font-semibold"
                       : isLight
                         ? "border-black/20 text-neutral-700 hover:border-black"
-                        : "border-white/20 text-white/70 hover:border-white"
+                        : "border-white/10 text-white/70 hover:border-[#C5A880]/50 hover:text-white"
                   }`}
                 >
                   {opt}
