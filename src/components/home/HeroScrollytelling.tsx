@@ -1,95 +1,51 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 
-const FRAME_COUNT = 240;
-
-const framePaths = Array.from({ length: FRAME_COUNT }, (_, i) => {
-  return `/hero_a/ezgif-frame-${String(i + 1).padStart(3, "0")}.jpg`;
-});
-
 export function HeroScrollytelling() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
 
-  // Map scroll progress (0-1) to frame index (0-239)
-  const currentFrame = useTransform(scrollYProgress, [0, 1], [0, FRAME_COUNT - 1]);
-
   useEffect(() => {
-    let loadedCount = 0;
-    
-    framePaths.forEach((src, i) => {
-      const img = new Image();
-      img.src = src;
-      img.onload = () => {
-        imagesRef.current[i] = img;
-        loadedCount++;
-        if (loadedCount === 1) {
-          setIsLoaded(true);
-        }
-      };
-    });
-  }, []);
+    const video = videoRef.current;
+    if (!video) return;
 
-  useEffect(() => {
-    let animationFrameId: number;
-    
-    const render = () => {
-      if (canvasRef.current && imagesRef.current.length > 0) {
-        const frameIndex = Math.min(
-          FRAME_COUNT - 1, 
-          Math.max(0, Math.floor(currentFrame.get()))
+    video.pause();
+
+    const handleLoadedMetadata = () => {
+      if (video.duration) {
+        const initialProgress = scrollYProgress.get();
+        video.currentTime = Math.min(
+          video.duration - 0.05,
+          Math.max(0, initialProgress * video.duration)
         );
-        
-        const img = imagesRef.current[frameIndex] || imagesRef.current[0];
-        if (img && img.complete) {
-          const context = canvasRef.current.getContext("2d");
-          if (context) {
-            canvasRef.current.width = window.innerWidth;
-            canvasRef.current.height = window.innerHeight;
-            
-            const canvas = canvasRef.current;
-            const canvasRatio = canvas.width / canvas.height;
-            const imgRatio = img.width / img.height;
-            
-            let drawWidth, drawHeight, offsetX, offsetY;
-            
-            if (imgRatio > canvasRatio) {
-              drawHeight = canvas.height;
-              drawWidth = img.width * (drawHeight / img.height);
-              offsetX = (canvas.width - drawWidth) / 2;
-              offsetY = 0;
-            } else {
-              drawWidth = canvas.width;
-              drawHeight = img.height * (drawWidth / img.width);
-              offsetX = 0;
-              // Push the image slightly to the left since the text is on the right
-              offsetY = (canvas.height - drawHeight) / 2;
-            }
-            
-            context.clearRect(0, 0, canvas.width, canvas.height);
-            context.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-          }
-        }
       }
-      animationFrameId = requestAnimationFrame(render);
     };
-    
-    render();
-    
+
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+
+    const unsubscribe = scrollYProgress.on("change", (latest) => {
+      if (video && video.duration && !isNaN(video.duration)) {
+        const targetTime = Math.min(
+          video.duration - 0.05,
+          Math.max(0, latest * video.duration)
+        );
+        video.currentTime = targetTime;
+      }
+    });
+
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      unsubscribe();
     };
-  }, [isLoaded, currentFrame]);
+  }, [scrollYProgress]);
 
   // Clean, 4-Phase narrative telling a simple story
   // Adjusted ranges so text responds IMMEDIATELY to scroll
@@ -116,9 +72,14 @@ export function HeroScrollytelling() {
   return (
     <section ref={containerRef} className="relative h-[500vh] bg-black">
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center">
-        <canvas 
-          ref={canvasRef} 
-          className="absolute inset-0 w-full h-full object-cover opacity-70 md:opacity-60 transition-opacity"
+        <video 
+          ref={videoRef} 
+          src="/hero_animation.mp4"
+          poster="/hero_poster.jpg"
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover opacity-70 md:opacity-60 transition-opacity pointer-events-none"
         />
         
         {/* Mobile overlay: Moody cinematic aesthetic like before, but balanced for low-brightness visibility */}
