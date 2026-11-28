@@ -58,7 +58,7 @@ export function Navbar() {
           </Link>
           <Link 
             href="/contact" 
-            className="px-4 py-2 border border-[#C5A880]/50 text-[#DFCAAE] hover:bg-[#C5A880] hover:text-black transition-colors"
+            className="px-5 py-2 border border-[#C5A880] text-[#C5A880] hover:bg-[#C5A880] hover:text-black font-bold tracking-widest text-xs uppercase rounded-none transition-colors"
           >
             Consultation
           </Link>

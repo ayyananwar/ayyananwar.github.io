@@ -18,7 +18,7 @@ export default function ProductsPage() {
   };
 
   return (
-    <main className="bg-black text-white pt-28 sm:pt-36 pb-20 selection:bg-white selection:text-black min-h-screen">
+    <main className="bg-black text-white pt-28 sm:pt-36 pb-20 selection:bg-[#C5A880] selection:text-black min-h-screen">
       
       <BrochureDownloadModal 
         isOpen={isModalOpen}
@@ -29,11 +29,11 @@ export default function ProductsPage() {
 
       {/* Header */}
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl mb-12 sm:mb-20">
-        <header className="pb-8 sm:pb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-3">
-            Our Elevators
+        <header className="pb-8 sm:pb-12 border-b border-white/10">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] font-bold block mb-3">
+            OUR ELEVATORS
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
             Engineering Systems
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-white/70 max-w-2xl font-medium leading-relaxed">
@@ -46,14 +46,14 @@ export default function ProductsPage() {
       <GE360Showcase />
 
       {/* Chapter 01: Home Lift Systems */}
-      <section id="residential" className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
+      <section id="residential" className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 bg-black text-white border-b border-white/10">
         <div className="container mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 mb-10 sm:mb-14 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 mb-10 sm:mb-14 gap-6 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase block mb-1">
-                Residential Mobility
+              <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase font-bold block mb-1">
+                RESIDENTIAL MOBILITY
               </span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
                 Home Lifts: Hydraulic &amp; Traction
               </h2>
             </div>
@@ -66,37 +66,37 @@ export default function ProductsPage() {
             
             {/* Visual: Real Hydraulic & Architectural Systems */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="relative h-[280px] sm:h-[360px] w-full overflow-hidden bg-neutral-950 group border border-white/10">
+              <div className="relative h-[280px] sm:h-[360px] w-full overflow-hidden bg-[#0c0c0c] group border border-white/10 rounded-none">
                 <Image 
                   src="/new/hydro.jpeg" 
                   alt="Globus Cantilevered Residential Hydraulic Elevator" 
                   fill 
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute bottom-3 left-3 bg-black/80 px-2.5 py-1 text-[10px] font-mono text-white border border-white/20 uppercase tracking-wider">
+                <div className="absolute bottom-3 left-3 bg-black/80 px-2.5 py-1 text-[10px] font-mono text-white border border-white/20 uppercase tracking-wider rounded-none">
                   Exterior Cantilevered Hydraulic Lift
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-neutral-950 group border border-white/10">
+                <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#0c0c0c] group border border-white/10 rounded-none">
                   <Image 
                     src="/imgs/glass_fretwork_elevator.png" 
                     alt="Decorative Fretwork Enclosure" 
                     fill 
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 text-[9px] font-mono text-white/90">
+                  <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 text-[9px] font-mono text-white/90 rounded-none">
                     Laser-Cut Jaali
                   </div>
                 </div>
-                <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-neutral-950 group border border-white/10">
+                <div className="relative h-28 sm:h-36 w-full overflow-hidden bg-[#0c0c0c] group border border-white/10 rounded-none">
                   <Image 
                     src="/new/360.webp" 
                     alt="Interior Cabin Ambient LED Lighting" 
                     fill 
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 text-[9px] font-mono text-white/90">
+                  <div className="absolute bottom-2 left-2 bg-black/80 px-2 py-0.5 text-[9px] font-mono text-white/90 rounded-none">
                     Ambient LED Cab
                   </div>
                 </div>
@@ -109,30 +109,30 @@ export default function ProductsPage() {
                 Compact Architectural Footprint
               </h3>
               <p className="text-sm sm:text-base text-white/70 mb-6 leading-relaxed font-medium">
-                Engineered to fit into tight interior layouts starting from 3x4 ft without structural alterations or dedicated rooftop machine rooms.
+                Engineered to fit into tight interior layouts starting from 2x4 ft without structural alterations or dedicated rooftop machine rooms.
               </p>
               
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Max Travel</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Max Travel</span>
                   <span className="text-sm sm:text-base font-bold text-white">Up to 5 Floors (13m)</span>
                 </div>
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Rated Capacity</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Rated Capacity</span>
                   <span className="text-sm sm:text-base font-bold text-white">2 to 4 Passengers</span>
                 </div>
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Power Connection</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Power Connection</span>
                   <span className="text-sm sm:text-base font-bold text-white">Single-Phase 215V</span>
                 </div>
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Drive Mechanism</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Drive Mechanism</span>
                   <span className="text-sm sm:text-base font-bold text-white">Hydraulic or Traction</span>
                 </div>
               </div>
 
-              <div className="bg-neutral-950 p-4 border border-white/5 mb-6">
-                <span className="text-[11px] font-mono uppercase text-white/50 font-bold block mb-1.5">Available Finishes</span>
+              <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none mb-6">
+                <span className="text-[11px] font-mono uppercase text-[#C5A880] font-bold block mb-1.5">Available Finishes</span>
                 <p className="text-xs sm:text-sm text-white/70 font-medium">
                   Toughened panoramic glass &bull; Titanium stainless steel &bull; Decorative jaali fretwork &bull; Italian marble flooring
                 </p>
@@ -141,15 +141,17 @@ export default function ProductsPage() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <button 
                   onClick={() => handleDownload("/Hydroelectric new.pdf", "Hydro-Electric Series Specifications")}
-                  className="w-full sm:w-auto px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors rounded-none flex items-center justify-center gap-2"
                 >
-                  Hydraulic Specs (PDF)
+                  <span>Hydraulic Specs (PDF)</span>
+                  <span>&darr;</span>
                 </button>
                 <button 
                   onClick={() => handleDownload("/traction lift brochure.pdf", "Residential Traction Lift Specifications")}
-                  className="w-full sm:w-auto border border-[#C5A880]/50 text-[#DFCAAE] px-6 py-3.5 text-xs font-bold tracking-widest uppercase hover:bg-[#C5A880] hover:text-black transition-colors"
+                  className="w-full sm:w-auto border border-[#C5A880] text-[#C5A880] px-6 py-3.5 text-xs font-bold tracking-widest uppercase hover:bg-[#C5A880] hover:text-black transition-colors rounded-none flex items-center justify-center gap-2"
                 >
-                  Traction Specs (PDF)
+                  <span>Traction Specs (PDF)</span>
+                  <span>&darr;</span>
                 </button>
               </div>
             </div>
@@ -159,14 +161,14 @@ export default function ProductsPage() {
       </section>
 
       {/* Chapter 02: Commercial Elevators */}
-      <section id="commercial" className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
+      <section id="commercial" className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 bg-black text-white border-b border-white/10">
         <div className="container mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 mb-10 sm:mb-14 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 mb-10 sm:mb-14 gap-6 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase block mb-1">
-                Commercial Infrastructure
+              <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase font-bold block mb-1">
+                COMMERCIAL INFRASTRUCTURE
               </span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
                 Commercial Passenger Lifts
               </h2>
             </div>
@@ -177,8 +179,7 @@ export default function ProductsPage() {
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             
-            {/* Visual: Client Exterior Glass Elevator */}
-            <div className="lg:col-span-6 order-2 lg:order-1 relative h-[320px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden bg-neutral-900 group border border-white/10">
+            <div className="lg:col-span-6 order-2 lg:order-1 relative h-[320px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden bg-[#0c0c0c] group border border-white/10 rounded-none">
               <Image 
                 src="/commercial_elevator.jpg" 
                 alt="Commercial High-Speed Modern Elevator Installation" 
@@ -196,16 +197,16 @@ export default function ProductsPage() {
               </p>
 
               <div className="grid grid-cols-3 gap-3 mb-6">
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Capacity</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Capacity</span>
                   <span className="text-sm sm:text-base font-bold text-white">8 - 26 Pax</span>
                 </div>
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Speed</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Speed</span>
                   <span className="text-sm sm:text-base font-bold text-white">Up to 2.5 m/s</span>
                 </div>
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Dispatching</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Dispatching</span>
                   <span className="text-sm sm:text-base font-bold text-white">Duplex / Triplex</span>
                 </div>
               </div>
@@ -213,9 +214,9 @@ export default function ProductsPage() {
               <div>
                 <button 
                   onClick={() => handleDownload("/traction lift brochure.pdf", "Commercial MRL Passenger Elevators")}
-                  className="w-full sm:w-auto inline-block border border-[#C5A880]/50 px-6 py-3.5 text-xs font-bold tracking-wider uppercase text-[#DFCAAE] hover:bg-[#C5A880] hover:text-black transition-colors"
+                  className="w-full sm:w-auto inline-block border border-[#C5A880] px-6 py-3.5 text-xs font-bold tracking-widest uppercase text-[#C5A880] hover:bg-[#C5A880] hover:text-black transition-colors rounded-none"
                 >
-                  Commercial Brochure (PDF)
+                  Commercial Brochure (PDF) &darr;
                 </button>
               </div>
             </div>
@@ -225,14 +226,14 @@ export default function ProductsPage() {
       </section>
 
       {/* Chapter 03: Specialized & Industrial Systems */}
-      <section id="industrial" className="py-16 sm:py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-black text-white">
+      <section id="industrial" className="py-16 sm:py-24 px-5 sm:px-8 md:px-12 bg-black text-white border-b border-white/10">
         <div className="container mx-auto max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 mb-10 sm:mb-14 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 mb-10 sm:mb-14 gap-6 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase block mb-1">
-                Specialized &amp; Industrial
+              <span className="text-xs font-mono tracking-widest text-[#C5A880] uppercase font-bold block mb-1">
+                SPECIALIZED &amp; INDUSTRIAL
               </span>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
                 Specialized &amp; Industrial Systems
               </h2>
             </div>
@@ -252,27 +253,27 @@ export default function ProductsPage() {
               </p>
 
               <div className="grid grid-cols-2 gap-3 mb-4">
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Freight Range</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Freight Range</span>
                   <p className="text-sm sm:text-base text-white font-bold">500 kg to 5,000 kg</p>
                 </div>
-                <div className="bg-neutral-950 p-4 border border-white/5">
-                  <span className="text-[11px] font-mono uppercase text-white/50 block mb-1">Vehicle Parking</span>
+                <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                  <span className="text-[11px] font-mono uppercase text-[#C5A880] block mb-1">Vehicle Parking</span>
                   <p className="text-sm sm:text-base text-white font-bold">Hydraulic Stackers</p>
                 </div>
               </div>
 
-              <div className="bg-neutral-950 p-4 border border-white/5">
-                <span className="text-[11px] font-mono uppercase text-white/50 font-bold block mb-1.5">Safety Redundancy</span>
+              <div className="bg-[#0c0c0c] p-4 border border-white/10 rounded-none">
+                <span className="text-[11px] font-mono uppercase text-[#C5A880] font-bold block mb-1.5">Safety Redundancy</span>
                 <p className="text-xs sm:text-sm text-white/70 font-medium">
                   Automatic Rescue Device (ARD) &bull; Overload warning cells &bull; Guide-rail mechanical safety brakes
                 </p>
               </div>
             </div>
 
-            {/* Visual: True Industrial Freight Elevator Image */}
+            {/* Visual: Industrial Freight Elevator Image */}
             <div className="lg:col-span-6">
-              <div className="relative h-[280px] sm:h-[380px] w-full overflow-hidden bg-neutral-950 border border-white/10 group">
+              <div className="relative h-[280px] sm:h-[380px] w-full overflow-hidden bg-[#0c0c0c] border border-white/10 rounded-none group">
                 <Image 
                   src="/freight_elevator.jpg" 
                   alt="Globus Industrial Freight and Logistics Elevator" 
@@ -294,17 +295,18 @@ export default function ProductsPage() {
         <div className="container mx-auto max-w-7xl">
           <Link 
             href="/contact" 
-            className="group block p-8 sm:p-12 md:p-16 bg-neutral-950 border border-white/5 hover:border-white/30 transition-all shadow-2xl"
+            className="group block p-8 sm:p-12 md:p-16 bg-[#0c0c0c] border border-white/10 hover:border-[#C5A880]/50 transition-all rounded-none shadow-2xl"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <span className="text-xs font-mono uppercase block mb-1 text-[#C5A880]">Next Step</span>
+                <span className="text-xs font-mono uppercase block mb-1 text-[#C5A880] font-bold">NEXT STEP</span>
                 <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white group-hover:text-white">
                   Request Engineering Consultation
                 </h2>
               </div>
-              <span className="px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors shrink-0">
-                Submit Site Blueprints &rarr;
+              <span className="px-7 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors shrink-0 rounded-none flex items-center gap-2">
+                <span>Submit Site Blueprints</span>
+                <span>&rarr;</span>
               </span>
             </div>
           </Link>

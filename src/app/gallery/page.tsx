@@ -233,15 +233,15 @@ export default function GalleryPage() {
   };
 
   return (
-    <main className="bg-black text-white selection:bg-white selection:text-black pt-28 sm:pt-36 pb-20 min-h-screen">
+    <main className="bg-black text-white selection:bg-[#C5A880] selection:text-black pt-28 sm:pt-36 pb-20 min-h-screen">
       
       {/* Page Header */}
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl mb-10 sm:mb-14">
-        <header className="pb-8 sm:pb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-3">
-            Realized Installations
+        <header className="pb-8 sm:pb-12 border-b border-white/10">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] font-bold block mb-3">
+            REALIZED INSTALLATIONS
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4">
             Project Gallery
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-white/70 max-w-2xl font-medium leading-relaxed">
@@ -249,8 +249,8 @@ export default function GalleryPage() {
           </p>
         </header>
 
-        {/* Category Filter Tabs (Mobile swipeable / touch friendly) */}
-        <div className="flex items-center gap-2 overflow-x-auto pt-4 pb-2 no-scrollbar">
+        {/* Category Filter Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pt-6 pb-2 no-scrollbar">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             const count = cat.id === "all" 
@@ -261,10 +261,10 @@ export default function GalleryPage() {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`whitespace-nowrap px-4 py-2.5 text-xs font-mono tracking-wider uppercase transition-colors border ${
+                className={`whitespace-nowrap px-4 py-2.5 text-xs font-mono tracking-wider uppercase transition-colors rounded-none ${
                   isActive
-                    ? "bg-[#C5A880] text-black border-[#C5A880] font-bold"
-                    : "bg-neutral-950 text-white/70 border-white/10 hover:border-[#C5A880]/40 hover:text-white"
+                    ? "bg-[#C5A880] text-black border border-[#C5A880] font-bold"
+                    : "bg-[#0c0c0c] text-white/70 border border-white/10 hover:border-[#C5A880]/40 hover:text-white"
                 }`}
               >
                 {cat.label} ({count})
@@ -280,13 +280,13 @@ export default function GalleryPage() {
           {filteredItems.map((item, index) => (
             <article 
               key={item.id}
-              className="group flex flex-col justify-between border border-white/5 bg-neutral-950 p-5 sm:p-6 shadow-xl hover:border-white/20 transition-all"
+              className="group flex flex-col justify-between border border-white/10 bg-[#0c0c0c] p-5 sm:p-6 rounded-none shadow-xl hover:border-[#C5A880]/40 transition-all"
             >
               <div>
                 {/* Image Container with Tap-To-Enlarge */}
                 <div 
                   onClick={() => openLightbox(index)}
-                  className="relative h-64 sm:h-72 w-full mb-5 overflow-hidden bg-black cursor-pointer group"
+                  className="relative h-64 sm:h-72 w-full mb-5 overflow-hidden bg-black border border-white/10 rounded-none cursor-pointer group"
                 >
                   <Image 
                     src={item.image} 
@@ -297,18 +297,18 @@ export default function GalleryPage() {
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors pointer-events-none" />
                   
                   {/* Tap to expand badge */}
-                  <div className="absolute top-3 right-3 bg-black/70 border border-white/20 text-white p-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-3 right-3 bg-black/80 border border-white/20 text-white p-1.5 opacity-80 group-hover:opacity-100 transition-opacity rounded-none">
                     <Maximize2 size={14} />
                   </div>
 
                   {/* Location badge */}
-                  <div className="absolute bottom-3 left-3 bg-black/80 px-2.5 py-1 text-[10px] font-mono text-white/80 border border-white/20 uppercase tracking-wider">
+                  <div className="absolute bottom-3 left-3 bg-black/80 px-2.5 py-1 text-[10px] font-mono text-white/80 border border-white/20 uppercase tracking-wider rounded-none">
                     {item.location}
                   </div>
                 </div>
 
                 {/* Metadata */}
-                <span className="text-[11px] font-mono uppercase tracking-widest text-[#C5A880] block mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A880] font-bold block mb-1">
                   {item.categoryLabel}
                 </span>
 
@@ -316,19 +316,19 @@ export default function GalleryPage() {
                   {item.title}
                 </h3>
 
-                <p className="text-xs font-mono text-white/60 mb-3">
+                <p className="text-xs font-mono text-white/50 mb-3">
                   {item.subtitle}
                 </p>
 
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-medium mb-5">
+                <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-medium mb-5">
                   {item.description}
                 </p>
               </div>
 
               {/* Technical Specifications Mini-Card */}
-              <div className="bg-black/60 p-3.5 border border-white/5">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A880] block mb-2">
-                  Key Specifications
+              <div className="bg-black/60 p-3.5 border border-white/10 rounded-none">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#C5A880] font-bold block mb-2">
+                  KEY SPECIFICATIONS
                 </span>
                 <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono text-white/70">
                   {item.specs.map((spec, idx) => (
@@ -407,10 +407,10 @@ export default function GalleryPage() {
 
       {/* Direct Action Bottom Strip */}
       <section className="container mx-auto px-5 sm:px-8 md:px-12 max-w-7xl mt-16 sm:mt-24">
-        <div className="border border-white/15 bg-neutral-950 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="border border-white/10 bg-[#0c0c0c] p-6 sm:p-10 rounded-none flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
           <div className="max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] block mb-1">
-              Custom Architectural Integration
+            <span className="text-xs font-mono uppercase tracking-widest text-[#C5A880] font-bold block mb-1">
+              CUSTOM ARCHITECTURAL INTEGRATION
             </span>
             <h3 className="text-xl sm:text-3xl font-black tracking-tight text-white mb-2">
               Have a Similar Architectural Blueprint?
@@ -423,15 +423,15 @@ export default function GalleryPage() {
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
             <Link 
               href="/contact" 
-              className="px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-wider uppercase hover:bg-[#DFCAAE] transition-colors text-center"
+              className="px-6 py-3.5 bg-[#C5A880] text-black text-xs font-bold tracking-widest uppercase hover:bg-[#DFCAAE] transition-colors text-center rounded-none"
             >
-              Request Site Survey
+              Request Site Survey &rarr;
             </Link>
             <a 
               href="https://wa.me/919931334433?text=Hi%20Globus%20Elevators%2C%20I%20saw%20your%20project%20gallery%20and%20want%20to%20discuss%20an%20elevator%20for%20my%20building" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="flex items-center justify-center gap-2 px-6 py-3.5 bg-[#25D366] text-black text-xs font-bold tracking-wider uppercase hover:opacity-90 transition-opacity"
+              className="flex items-center justify-center gap-2 px-6 py-3.5 bg-transparent border border-white/20 hover:border-[#C5A880] text-white hover:text-[#C5A880] text-xs font-bold tracking-widest uppercase transition-colors rounded-none"
             >
               <MessageSquare size={14} />
               <span>WhatsApp Us</span>

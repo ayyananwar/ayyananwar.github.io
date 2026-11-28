@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check } from "lucide-react";
 
 interface ContactFormProps {
   buttonText?: string;
@@ -11,22 +12,22 @@ interface ContactFormProps {
   theme?: "dark" | "light";
 }
 
-const CATEGORIES = [
+const ELEVATOR_TYPES = [
   "Residential Lift",
   "Commercial Lift",
   "Industrial / Hydraulic",
   "Maintenance & AMC",
 ];
 
-const STOPS_OPTIONS = [
+const FLOOR_OPTIONS = [
   "2 Floors",
   "3 Floors",
-  "4-5 Floors",
+  "4–5 Floors",
   "6+ Floors",
 ];
 
 export function ContactForm({
-  buttonText = "Submit Inquiry",
+  buttonText = "SUBMIT INQUIRY",
   onSuccessCallback,
   idPrefix = "contact",
   source = "Consultation Form",
@@ -35,8 +36,8 @@ export function ContactForm({
 }: ContactFormProps) {
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "error" | "success">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("Residential Lift");
-  const [selectedStops, setSelectedStops] = useState<string>("");
+  const [selectedType, setSelectedType] = useState<string>("Residential Lift");
+  const [selectedFloors, setSelectedFloors] = useState<string>("3 Floors");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -68,8 +69,8 @@ export function ContactForm({
           email,
           phone: formData.get("phone")?.toString().trim() || "",
           details: formData.get("details")?.toString().trim() || "",
-          category: selectedCategory,
-          floors: selectedStops,
+          category: selectedType,
+          floors: selectedFloors,
           source,
           honeypot: honeypot || "",
         }),
@@ -83,7 +84,6 @@ export function ContactForm({
 
       setFormStatus("success");
       formElement.reset();
-      setSelectedStops("");
 
       if (onSuccessCallback) {
         onSuccessCallback();
@@ -100,20 +100,8 @@ export function ContactForm({
     }
   };
 
-  const isLight = theme === "light";
-  const inputBorder = isLight ? "border-black/30 focus:border-black" : "border-white/20 focus:border-[#C5A880]";
-  const inputTextColor = isLight ? "text-black placeholder:text-neutral-400" : "text-white placeholder:text-white/40";
-  const labelColor = isLight ? "text-neutral-700" : "text-white/70";
-  const buttonStyle = isLight 
-    ? "bg-black text-white hover:bg-neutral-800" 
-    : "bg-[#C5A880] text-black hover:bg-[#DFCAAE] font-bold";
-
   return (
-    <form 
-      className={`${compact ? "space-y-4" : "space-y-6 sm:space-y-8"} w-full`} 
-      onSubmit={handleSubmit} 
-      noValidate
-    >
+    <form className="space-y-4 sm:space-y-5 w-full" onSubmit={handleSubmit} noValidate>
       {/* Bot spam honeypot field */}
       <input
         type="text"
@@ -125,181 +113,168 @@ export function ContactForm({
       />
       
       {formStatus === "error" && (
-        <div className="border border-red-500/50 bg-red-500/10 p-3 text-red-400 text-xs font-medium">
+        <div className="border border-red-500/50 bg-red-500/10 p-3 text-red-400 text-xs font-medium rounded-none">
           {errorMessage}
         </div>
       )}
       
       {formStatus === "success" && (
-        <div className={`border ${isLight ? "border-black/40 bg-neutral-100 text-black" : "border-white/40 bg-white/10 text-white"} p-4 text-xs font-medium`}>
-          Thank you. Your message has been received by our engineering team. We will get back to you shortly.
+        <div className="border border-[#C5A880]/50 bg-[#C5A880]/10 text-white p-4 text-xs font-medium rounded-none">
+          Thank you. Your message has been received by our engineering team in Noida. We will contact you shortly.
         </div>
       )}
 
-      {/* Contact Details */}
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label 
-              htmlFor={`${idPrefix}-firstName`} 
-              className={`block text-xs font-semibold ${labelColor} mb-1`}
-            >
-              First Name *
-            </label>
-            <input 
-              type="text" 
-              name="firstName"
-              id={`${idPrefix}-firstName`}
-              className={`w-full bg-transparent border-b ${inputBorder} py-2 text-sm sm:text-base ${inputTextColor} focus:outline-none transition-colors rounded-none`}
-              placeholder="Rahul"
-              required
-            />
-          </div>
-
-          <div>
-            <label 
-              htmlFor={`${idPrefix}-lastName`} 
-              className={`block text-xs font-semibold ${labelColor} mb-1`}
-            >
-              Last Name
-            </label>
-            <input 
-              type="text" 
-              name="lastName"
-              id={`${idPrefix}-lastName`}
-              className={`w-full bg-transparent border-b ${inputBorder} py-2 text-sm sm:text-base ${inputTextColor} focus:outline-none transition-colors rounded-none`}
-              placeholder="Verma"
-            />
-          </div>
+      {/* Row 1: First Name & Last Name */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label 
+            htmlFor={`${idPrefix}-firstName`} 
+            className="block text-xs font-semibold text-white/70 mb-1"
+          >
+            First Name *
+          </label>
+          <input 
+            type="text" 
+            id={`${idPrefix}-firstName`}
+            name="firstName" 
+            required 
+            placeholder="Rahul" 
+            className="w-full bg-[#111111] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 rounded-none focus:outline-none focus:border-[#C5A880] transition-colors"
+          />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label 
-              htmlFor={`${idPrefix}-email`} 
-              className={`block text-xs font-semibold ${labelColor} mb-1`}
-            >
-              Email Address *
-            </label>
-            <input 
-              type="email" 
-              name="email"
-              id={`${idPrefix}-email`}
-              className={`w-full bg-transparent border-b ${inputBorder} py-2 text-sm sm:text-base ${inputTextColor} focus:outline-none transition-colors rounded-none`}
-              placeholder="name@example.com"
-              required
-            />
-          </div>
-
-          <div>
-            <label 
-              htmlFor={`${idPrefix}-phone`} 
-              className={`block text-xs font-semibold ${labelColor} mb-1`}
-            >
-              Phone Number
-            </label>
-            <input 
-              type="tel" 
-              name="phone"
-              id={`${idPrefix}-phone`}
-              className={`w-full bg-transparent border-b ${inputBorder} py-2 text-sm sm:text-base ${inputTextColor} focus:outline-none transition-colors rounded-none`}
-              placeholder="+91 98765 43210"
-            />
-          </div>
+        <div>
+          <label 
+            htmlFor={`${idPrefix}-lastName`} 
+            className="block text-xs font-semibold text-white/70 mb-1"
+          >
+            Last Name
+          </label>
+          <input 
+            type="text" 
+            id={`${idPrefix}-lastName`}
+            name="lastName" 
+            placeholder="Verma" 
+            className="w-full bg-[#111111] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 rounded-none focus:outline-none focus:border-[#C5A880] transition-colors"
+          />
         </div>
       </div>
 
-      {/* Elevator Type Selection */}
-      {!compact && (
-        <div>
-          <label className={`block text-xs font-semibold ${labelColor} mb-2.5`}>
-            Elevator Type
-          </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {CATEGORIES.map((cat) => {
-              const isSelected = selectedCategory === cat;
-              return (
-                <button
-                  type="button"
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`text-center py-2.5 px-3 text-xs font-medium transition-colors border ${
-                    isSelected
-                      ? isLight
-                        ? "bg-black text-white border-black font-semibold"
-                        : "bg-[#C5A880] text-black border-[#C5A880] font-semibold"
-                      : isLight
-                        ? "bg-transparent text-neutral-700 border-black/20 hover:border-black"
-                        : "bg-transparent text-white/70 border-white/10 hover:border-[#C5A880]/50 hover:text-white"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Floors Selection */}
-      {!compact && (
-        <div>
-          <label className={`block text-xs font-semibold ${labelColor} mb-2.5`}>
-            Number of Floors
-          </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {STOPS_OPTIONS.map((opt) => {
-              const isSelected = selectedStops === opt;
-              return (
-                <button
-                  type="button"
-                  key={opt}
-                  onClick={() => setSelectedStops(isSelected ? "" : opt)}
-                  className={`text-center py-2.5 px-3 text-xs font-mono transition-colors border ${
-                    isSelected
-                      ? isLight
-                        ? "bg-black text-white border-black font-semibold"
-                        : "bg-[#C5A880] text-black border-[#C5A880] font-semibold"
-                      : isLight
-                        ? "border-black/20 text-neutral-700 hover:border-black"
-                        : "border-white/10 text-white/70 hover:border-[#C5A880]/50 hover:text-white"
-                  }`}
-                >
-                  {opt}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Details / Notes */}
-      {!compact && (
+      {/* Row 2: Email & Phone Number */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <label 
-            htmlFor={`${idPrefix}-details`} 
-            className={`block text-xs font-semibold ${labelColor} mb-1`}
+            htmlFor={`${idPrefix}-email`} 
+            className="block text-xs font-semibold text-white/70 mb-1"
           >
-            Project Location &amp; Requirements (Optional)
+            Email Address *
           </label>
-          <textarea 
-            name="details"
-            id={`${idPrefix}-details`}
-            rows={2}
-            className={`w-full bg-transparent border-b ${inputBorder} py-2 text-sm sm:text-base ${inputTextColor} focus:outline-none transition-colors resize-none rounded-none`}
-            placeholder="e.g. Villa in Noida, 3 floors, open atrium..."
+          <input 
+            type="email" 
+            id={`${idPrefix}-email`}
+            name="email" 
+            required 
+            placeholder="rahul@example.com" 
+            className="w-full bg-[#111111] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 rounded-none focus:outline-none focus:border-[#C5A880] transition-colors"
           />
         </div>
-      )}
+
+        <div>
+          <label 
+            htmlFor={`${idPrefix}-phone`} 
+            className="block text-xs font-semibold text-white/70 mb-1"
+          >
+            Phone Number
+          </label>
+          <input 
+            type="tel" 
+            id={`${idPrefix}-phone`}
+            name="phone" 
+            placeholder="+91 98765 43210" 
+            className="w-full bg-[#111111] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 rounded-none focus:outline-none focus:border-[#C5A880] transition-colors"
+          />
+        </div>
+      </div>
+
+      {/* Row 3: Elevator Type Selector */}
+      <div>
+        <span className="block text-xs font-semibold text-white/70 mb-2">
+          Elevator Type
+        </span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {ELEVATOR_TYPES.map((type) => {
+            const isSelected = selectedType === type;
+            return (
+              <button
+                type="button"
+                key={type}
+                onClick={() => setSelectedType(type)}
+                className={`py-2 px-2.5 text-[11px] font-semibold text-center rounded-none transition-all flex items-center justify-center gap-1.5 ${
+                  isSelected
+                    ? "bg-[#C5A880] text-black font-bold"
+                    : "bg-[#111111] border border-white/10 text-white/70 hover:border-white/30"
+                }`}
+              >
+                {isSelected && <Check size={12} className="stroke-[3]" />}
+                <span className="truncate">{type}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Row 4: Number of Floors Selector */}
+      <div>
+        <span className="block text-xs font-semibold text-white/70 mb-2">
+          Number of Floors
+        </span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {FLOOR_OPTIONS.map((floor) => {
+            const isSelected = selectedFloors === floor;
+            return (
+              <button
+                type="button"
+                key={floor}
+                onClick={() => setSelectedFloors(floor)}
+                className={`py-2 px-2.5 text-[11px] font-semibold text-center rounded-none transition-all ${
+                  isSelected
+                    ? "border border-[#C5A880] text-[#C5A880] bg-[#C5A880]/10 font-bold"
+                    : "bg-[#111111] border border-white/10 text-white/70 hover:border-white/30"
+                }`}
+              >
+                {floor}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Row 5: Project Requirements */}
+      <div>
+        <label 
+          htmlFor={`${idPrefix}-details`} 
+          className="block text-xs font-semibold text-white/70 mb-1"
+        >
+          Project Requirements &amp; References (Optional)
+        </label>
+        <textarea 
+          id={`${idPrefix}-details`}
+          name="details" 
+          rows={3} 
+          placeholder="e.g., Villa in Noida, 3 floors, open shaft..." 
+          className="w-full bg-[#111111] border border-white/10 px-3.5 py-2.5 text-xs text-white placeholder:text-white/30 rounded-none focus:outline-none focus:border-[#C5A880] transition-colors resize-none"
+        />
+      </div>
 
       {/* Submit Button */}
       <div className="pt-2">
         <button 
-          type="submit"
-          disabled={formStatus === "success" || formStatus === "loading"}
-          className={`w-full sm:w-auto px-8 py-3.5 ${buttonStyle} text-xs font-bold tracking-widest uppercase transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
+          type="submit" 
+          disabled={formStatus === "loading"}
+          className="w-full sm:w-auto px-8 py-3.5 bg-[#C5A880] hover:bg-[#DFCAAE] text-black text-xs font-bold tracking-widest uppercase transition-colors rounded-none disabled:opacity-50 flex items-center justify-center gap-2"
         >
-          {formStatus === "success" ? "Message Sent" : formStatus === "loading" ? "Sending..." : buttonText}
+          <span>{formStatus === "loading" ? "SUBMITTING..." : buttonText}</span>
+          <span>&rarr;</span>
         </button>
       </div>
     </form>
