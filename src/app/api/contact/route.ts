@@ -174,7 +174,7 @@ export async function POST(request: Request) {
 
                 <div style="border-top: 1px solid #262626; padding-top: 16px; font-size: 11px; color: #525252; line-height: 1.5;">
                   Hit &quot;Reply&quot; in your email client to respond directly to ${email.trim()}.<br />
-                  Generated via Globus Elevators Platform on Vercel.
+                  Generated via Globus Elevators Platform.
                 </div>
               </td>
             </tr>
