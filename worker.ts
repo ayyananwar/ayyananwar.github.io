@@ -6,9 +6,167 @@ interface Env {
   BREVO_SENDER_NAME?: string;
 }
 
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+  passThroughOnException(): void;
+}
+
+async function serveVideoWithRangeSupport(
+  request: Request,
+  env: Env,
+  ctx?: ExecutionContext
+): Promise<Response> {
+  if (!env.ASSETS) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  const url = new URL(request.url);
+  const rangeHeader = request.headers.get("Range");
+  const cacheKey = new Request(url.origin + url.pathname, { method: "GET" });
+
+  let assetBuffer: ArrayBuffer | null = null;
+  let etag: string | null = null;
+
+  // Try Cloudflare Edge Cache first (available on custom domains)
+  try {
+    const cache = (caches as unknown as { default?: Cache }).default;
+    if (cache) {
+      const cached = await cache.match(request);
+      if (cached && (cached.status === 206 || !rangeHeader)) {
+        return cached;
+      }
+      const cachedFull = await cache.match(cacheKey);
+      if (cachedFull && cachedFull.ok) {
+        etag = cachedFull.headers.get("ETag");
+        assetBuffer = await cachedFull.arrayBuffer();
+      }
+    }
+  } catch {
+    // Ignore cache API unavailability in non-zone environments
+  }
+
+  if (!assetBuffer) {
+    const assetResponse = await env.ASSETS.fetch(cacheKey);
+    if (!assetResponse.ok) {
+      return assetResponse;
+    }
+    etag = assetResponse.headers.get("ETag");
+    assetBuffer = await assetResponse.arrayBuffer();
+
+    try {
+      const cache = (caches as unknown as { default?: Cache }).default;
+      if (cache && ctx) {
+        const cacheableHeaders = new Headers({
+          "Content-Type": "video/mp4",
+          "Content-Length": String(assetBuffer.byteLength),
+          "Accept-Ranges": "bytes",
+          "Cache-Control": "public, max-age=31536000, immutable",
+        });
+        if (etag) cacheableHeaders.set("ETag", etag);
+        ctx.waitUntil(
+          cache.put(
+            cacheKey,
+            new Response(assetBuffer.slice(0), {
+              status: 200,
+              headers: cacheableHeaders,
+            })
+          )
+        );
+      }
+    } catch {
+      // Ignore cache write errors
+    }
+  }
+
+  const totalSize = assetBuffer.byteLength;
+  const baseHeaders: Record<string, string> = {
+    "Content-Type": "video/mp4",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "public, max-age=31536000, immutable",
+  };
+  if (etag) baseHeaders["ETag"] = etag;
+
+  if (request.method === "HEAD") {
+    return new Response(null, {
+      status: 200,
+      headers: {
+        ...baseHeaders,
+        "Content-Length": String(totalSize),
+      },
+    });
+  }
+
+  if (rangeHeader) {
+    const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+    if (!match) {
+      return new Response(null, {
+        status: 416,
+        headers: {
+          "Content-Range": `bytes */${totalSize}`,
+          "Accept-Ranges": "bytes",
+        },
+      });
+    }
+
+    const [, startStr, endStr] = match;
+    let start: number;
+    let end: number;
+
+    if (startStr === "" && endStr !== "") {
+      const suffixLength = Number(endStr);
+      start = Math.max(0, totalSize - suffixLength);
+      end = totalSize - 1;
+    } else if (startStr !== "") {
+      start = Number(startStr);
+      end = endStr !== "" ? Math.min(totalSize - 1, Number(endStr)) : totalSize - 1;
+    } else {
+      start = 0;
+      end = totalSize - 1;
+    }
+
+    if (
+      Number.isNaN(start) ||
+      Number.isNaN(end) ||
+      start < 0 ||
+      start >= totalSize ||
+      end < start
+    ) {
+      return new Response(null, {
+        status: 416,
+        headers: {
+          "Content-Range": `bytes */${totalSize}`,
+          "Accept-Ranges": "bytes",
+        },
+      });
+    }
+
+    const chunk = assetBuffer.slice(start, end + 1);
+    return new Response(chunk, {
+      status: 206,
+      headers: {
+        ...baseHeaders,
+        "Content-Range": `bytes ${start}-${end}/${totalSize}`,
+        "Content-Length": String(chunk.byteLength),
+      },
+    });
+  }
+
+  return new Response(assetBuffer, {
+    status: 200,
+    headers: {
+      ...baseHeaders,
+      "Content-Length": String(totalSize),
+    },
+  });
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === "/hero_animation.mp4" && (request.method === "GET" || request.method === "HEAD")) {
+      return serveVideoWithRangeSupport(request, env, ctx);
+    }
 
     if (url.pathname === "/api/contact" && request.method === "POST") {
       try {

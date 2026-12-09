@@ -17,32 +17,89 @@ export function HeroScrollytelling() {
     const video = videoRef.current;
     if (!video) return;
 
+    let rafId: number | null = null;
+    let isUnlocked = false;
+    let lastSeekStartedAt = 0;
+    let latestProgress = scrollYProgress.get();
+
+    video.setAttribute("webkit-playsinline", "true");
     video.pause();
 
-    const handleLoadedMetadata = () => {
-      if (video.duration) {
-        const initialProgress = scrollYProgress.get();
-        video.currentTime = Math.min(
-          video.duration - 0.05,
-          Math.max(0, initialProgress * video.duration)
-        );
+    const syncVideoTime = () => {
+      rafId = null;
+      if (!video || !video.duration || Number.isNaN(video.duration)) return;
+
+      const now = performance.now();
+      // Guard against overlapping seeks while allowing recovery if a mobile decoder stalls > 250ms
+      if (video.seeking && now - lastSeekStartedAt < 250) return;
+
+      const targetTime = Math.min(
+        video.duration - 0.05,
+        Math.max(0, latestProgress * video.duration)
+      );
+
+      if (Math.abs(video.currentTime - targetTime) > 0.015) {
+        lastSeekStartedAt = now;
+        video.currentTime = targetTime;
       }
     };
 
-    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    const scheduleSync = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(syncVideoTime);
+      }
+    };
+
+    const unlockVideoDecoder = () => {
+      if (isUnlocked || !video) return;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            isUnlocked = true;
+            video.pause();
+            syncVideoTime();
+            window.removeEventListener("touchstart", unlockVideoDecoder);
+            window.removeEventListener("pointerdown", unlockVideoDecoder);
+          })
+          .catch(() => {
+            // Keep gesture listeners attached so the first mobile touch unlocks decoding
+          });
+      }
+    };
+
+    const handleLoadedData = () => {
+      unlockVideoDecoder();
+      syncVideoTime();
+    };
+
+    video.addEventListener("loadedmetadata", syncVideoTime);
+    video.addEventListener("loadeddata", handleLoadedData);
+    video.addEventListener("canplay", syncVideoTime);
+    video.addEventListener("seeked", syncVideoTime);
+    window.addEventListener("touchstart", unlockVideoDecoder, { passive: true });
+    window.addEventListener("pointerdown", unlockVideoDecoder, { passive: true });
 
     const unsubscribe = scrollYProgress.on("change", (latest) => {
-      if (video && video.duration && !isNaN(video.duration)) {
-        const targetTime = Math.min(
-          video.duration - 0.05,
-          Math.max(0, latest * video.duration)
-        );
-        video.currentTime = targetTime;
+      latestProgress = latest;
+      if (!isUnlocked && video.readyState >= 2) {
+        unlockVideoDecoder();
       }
+      scheduleSync();
     });
 
+    if (video.readyState >= 2) {
+      handleLoadedData();
+    }
+
     return () => {
-      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      video.removeEventListener("loadedmetadata", syncVideoTime);
+      video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("canplay", syncVideoTime);
+      video.removeEventListener("seeked", syncVideoTime);
+      window.removeEventListener("touchstart", unlockVideoDecoder);
+      window.removeEventListener("pointerdown", unlockVideoDecoder);
       unsubscribe();
     };
   }, [scrollYProgress]);
